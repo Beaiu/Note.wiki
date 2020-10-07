@@ -44,7 +44,15 @@
   * option
     * -p : 指定した階層までのディレクトリを一括で削除する
 * **Others**
- 
+  * Directory
+    * **.** : 現在いるdirectory
+    * **..** : 親directory
+    * **~** : home directory
+    * **/** : root directory
+  * 絶対指定と相対指定
+    * 絶対指定 : /usr/bin/xxx
+    * 相対指定 : ../bin/xxx
+
 touch (directory)/(file)
 .bashrc > alias (name)="blabla"
 ## 2.正規表現とパイプ

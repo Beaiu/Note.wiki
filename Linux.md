@@ -53,6 +53,8 @@
     * 絶対指定 : /usr/bin/xxx
     * 相対指定 : ../bin/xxx
 
+***
+
 touch (directory)/(file)
 .bashrc > alias (name)="blabla"
 ## 2.正規表現とパイプ

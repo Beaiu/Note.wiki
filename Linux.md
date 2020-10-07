@@ -113,7 +113,23 @@
 ***
 
 ## 2. 正規表現とパイプ
+### リダイレクト & 標準エラー出力
+* **`>`** : redirect
+  * 出力のリダイレクト : `ls > ls-output` (すでにls-outputが存在しているときは、前のls-outputが削除されて新しく作成される。上書きせず追記したい場合は、`>>`を用いる)
+  * catコマンドによるファイル作成 : `cat > cat-output` (自由な内容でファイルを作成することができる)
+* 標準エラー出力
+  * e.g. `ls -l tekitou 2> ls-l-output` (エラーは画面に現れず、指定したファイルに出力される)
+  * e.g. `ls -l tekitou > ls-l-output-second 2>&1` (標準出力とエラー出力）
 
+***
+
+### パイプ（|）
+コマンドとコマンドをパイプ（|）でつなげることでパイプの前のコマンドを後ろのコマンドの標準入力とすることができる 
+  * e.g. `ls -l /usr/bin | less`
+
+***
+
+### grepコマンド
 
 touch (directory)/(file)
 .bashrc > alias (name)="blabla"

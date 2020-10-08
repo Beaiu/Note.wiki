@@ -242,7 +242,22 @@
   * e.g. `:(number)s/old/new`
   * e.g. `:%s/old/new/g` (ファイル全体の検索結果を置換する)
 
+***
+***
+
 ## 4.管理者の仕事
+### グループとユーザ
+* **`useradd (user name)`**
+  * option
+    * -c : comment
+    * -g : primary group (/etc/group)
+    * -G : sub group
+    * -d : home directory
+    * -s : シェル (default: /bin/bash)
+    * -u : user ID
+
+***
+***
 ## 5.ユーザ権限とアクセス権
 ## 6.シェルスクリプト
 ## 7.ネットワークの設定と管理

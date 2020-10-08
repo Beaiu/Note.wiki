@@ -232,7 +232,7 @@
 ***
 
 ### 置換と検索
-* **`(検索文字列)`** : 文字列の検索
+* **`/(検索文字列)`** : 文字列の検索
 * **`n`** : 下方向へ再検索
 * **`N`** : 上方向へ再建策
 * **`:(row number)s/(検索文字列)/(置換文字列)/[option] : 文字列を置換する
@@ -255,6 +255,19 @@
     * -d : home directory
     * -s : シェル (default: /bin/bash)
     * -u : user ID
+  * e.g. `useradd -g users -u 1001 penguin`
+  * e.g. `grep penguin /etc/passwd'
+* **`usermod (user name)`** : ユーザアカウントの変更
+  * option
+    * -c
+    * -g
+    * -G
+    * -l : user name
+    * -u
+  * e.g. `usermod -c "Comment change" penguin
+* **`userdel (user name)`**
+  * option
+    * -r : delete home directory
 
 ***
 ***

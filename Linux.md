@@ -31,6 +31,7 @@
   * -i
   * -f
   * -r
+  * -rfl : delete system
 
 ***
 
@@ -268,10 +269,72 @@
 * **`userdel (user name)`**
   * option
     * -r : delete home directory
+* **`groupadd (group name)`**
+  * option
+    * -g : group ID number
+* **`groupmod [-g gid] [-n new-group-name] (変更対象のグループ）`**
+  * option
+    * -n : 既存のグループ名を変更する場合に指定する
+    * -g : 既存のグループIDを変更する（100未満のグループIDはシステムで使われているため、指定できません）
+* **`groupdel (group name)`**
+* **`su`**
+* **`su - (user)`**
+* **`sudo (command)`** : sudoの設定は/etc/sudoersファイルで管理する。visudoコマンドで編集できる
+  * option
+    * -u : user
+  * `visudo`
+  * `vigr`
+
+***
+
+### Password & Password file
+* パスワードは/etc/shadowファイルに暗号化されて記録される(`account:password:last_changed:may_be_changed:must_be_changed:warned:expires:disabled:reserved`)
+* グループの定義は/etc/groupファイルに記述されている(`group_name:password:GID:user_list`)
+* ユーザの定義は/etc/passwd記述されている（`account:password:UID:GID:GECOS:directory:shell`）
+* **`passwd (user name)`** (パスワードの設定）
 
 ***
 ***
+
 ## 5.ユーザ権限とアクセス権
+### ファイルの所有者と所有グループ
+* **`chown (user)[.(group)] (directory or file)`**
+  * option
+    * -R : directoryを対象にする
+* **`chgrp (group) (directory or file)`**
+  * option
+    * -R : directoryを対象にする
+
+***
+
+### ファイルとアクセス権
+* **drwx-rwx-rwx**
+  * d : ファイル種別
+  * rwx(1) : 所有ユーザー (u)
+  * rwx(2) : 所有グループ (g)
+  * rwx(3) : その他 (o)
+  * r : read (8進数：4)
+  * w : write (8進数：2)
+  * x : 実行またはディレクトリの移動 (8進数：1)
+* **`chmod (mode[, mode]...) (directory or file)`** or **`chmod (8進数表記のモード) (directory or file)`**
+  * u, g, oの全てに同じ権限を指定する時はaを指定する
+  * モードの指定に特殊な属性
+    * setuid : setuidビット(s)が付いたプログラムを実行すると、ファイル所有者の権限で実行される
+    * setgid : setgidビット(s)が付いたプログラムを実行すると、ファイル所有グループの権限で実行される
+    * sticky : stickyビット(t)が付いたディレクトリ内のファイルは所有者以外が削除できなくなる（ファイルについてのstickyは無視される）
+  * option 
+    * -R
+  * e.g. `chmod u+rw-x, go+r-wx chownfile`
+  * e.g. `chmod 664 chownfile
+  * e.g. `chmod u+s,g+s,+t idbitfile` : -rwSr-Sr-T
+* **`umask [8進数のモードのマスク値]`** : 指定したバーミッションでファイルを作成するように制限できる
+  umaskコマンドで指定するマスク値は、すべてのユーザーが読み書きできるパーミッション666から、設定したいパーミッションを引き算することでマスク値を求めることができる
+  
+
+
+***
+***
+
 ## 6.シェルスクリプト
 ## 7.ネットワークの設定と管理
 ## 8.ファイル管理 

@@ -1,8 +1,11 @@
 # Python
+##教師あり学習
+
+##スケール変換（データ前処理）
+
+
+
 ## cross-validation
-
-
-
 **↓↓↓SAMPLE CODE↓↓↓**
 ```python
 from sklearn.datasets import load_boston  

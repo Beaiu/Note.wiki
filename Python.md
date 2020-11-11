@@ -1,8 +1,12 @@
 # Python
-##教師あり学習
+## 教師あり学習
 
-##スケール変換（データ前処理）
-
+## スケール変換（データ前処理）
+スケール変換は、扱う数値データを何らかの規則で変換するものである。機械学習で桁数の異なるデータをまとめて扱うときには、スケール変換がほぼ必須となる。  
+https://helve-python.hatenablog.jp/entry/scikitlearn-scale-conversion
+* StandardScaler: 標準化（平均0, 分散1）
+* RobustScaler: 外れ値に頑健な標準化
+* MinMaxScaler: 正規化（最大1, 最小0）
 
 
 ## cross-validation

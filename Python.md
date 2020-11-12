@@ -130,3 +130,11 @@ scores = cross_validate(lr, env_data, price_data, cv = kf, scoring = {"neg_mean_
 print(scores)  
 
 ```
+
+***
+
+## Hyperparameter
+https://www.codexa.net/hyperparameter-tuning-python/
+* Grid Search
+* Random Search
+* Bayesian Optimization

@@ -77,6 +77,10 @@ print( "RMSE(test)Root Mean Square : " + str(np.sqrt(mean_squared_error(y_test, 
 print("score = ", LR.score(test_feature,y_test))
 ```
 
+## ロジスティック回帰
+http://ailaby.com/logistic_reg/#id3
+https://qiita.com/0NE_shoT_/items/b702ab482466df6e5569
+https://www.javatpoint.com/linear-regression-vs-logistic-regression-in-machine-learning
 
 ## スケール変換（データ前処理）
 スケール変換は、扱う数値データを何らかの規則で変換するものである。機械学習で桁数の異なるデータをまとめて扱うときには、スケール変換がほぼ必須となる。  
@@ -87,6 +91,7 @@ https://helve-python.hatenablog.jp/entry/scikitlearn-scale-conversion
 
 
 ## cross-validation
+https://blog.csdn.net/xiaodongxiexie/article/details/71915259?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-1.add_param_isCf&depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-1.add_param_isCf  
 **↓↓↓SAMPLE CODE↓↓↓**
 ```python
 from sklearn.datasets import load_boston  

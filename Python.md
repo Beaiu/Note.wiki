@@ -1,5 +1,82 @@
-# Python
 ## 教師あり学習
+
+## 線形回帰 (scikit-learn)
+https://qiita.com/0NE_shoT_/items/08376b08783cd554b02e 
+
+**↓↓↓SAMPLE CODE↓↓↓**
+```python
+import sys
+import os
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn import preprocessing
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+from sklearn.datasets import load_boston
+boston = load_boston()    # データセットの読み込み
+
+import pandas as pd
+env_data = pd.DataFrame(boston.data, columns = boston.feature_names)    # 説明変数(boston.data)をDataFrameに保存
+price_data = boston.target    # 目的変数(boston.target)
+
+## correlation (相関行列)
+import seaborn as sns
+corr_mat = env_data.corr(method="pearson")    # 各列の間の相関係数を算出
+sns.heatmap(corr_mat, vmax=1, vmin=-1, center=0, annot=True, fmt=".1f")
+
+## correlation2
+X = env_data[['RM']]
+Y = price_data
+%matplotlib inline
+lr = LinearRegression()
+lr.fit(X, Y)
+plt.scatter(X, Y, color = 'blue')         # 説明変数と目的変数のデータ点の散布図をプロット
+plt.plot(X, lr.predict(X), color = 'red') # 回帰直線をプロット
+plt.title('Regression Line')               # 図のタイトル
+plt.xlabel('Average number of rooms [RM]') # x軸のラベル
+plt.ylabel('Prices in $1000\'s [MEDV]')    # y軸のラベル
+plt.grid()                                 # グリッド線を表示
+plt.show()                                 # 図の表示
+
+## split
+X_train, X_test, y_train, y_test = train_test_split(env_data, price_data, test_size= 0.3, random_state=0)
+
+## scaling
+scaler = preprocessing.StandardScaler()
+scaler.fit(X_train.values)
+train_feature = scaler.transform(X_train.values)
+test_feature = scaler.transform(X_test.values)
+
+## training
+LR = LinearRegression(normalize=False)
+LR.fit(train_feature, y_train)
+coef = LR.coef_
+predict_Y_test = LR.predict(test_feature)
+
+print("coef = ", coef)    # 説明変数の係数を出力
+print("intercept = ", LR.intercept_)    # 切片を出力
+#print("predict = ", LR.predict(test_feature))
+#print("y_test = ", y_test)
+
+## evaluate(線形回帰モデルの性能評価)
+#残差プロット
+plt.scatter(predicted_Y_test, predicted_Y_test - y_test, color = 'blue')      # 残差をプロット 
+plt.hlines(y = 0, xmin = -10, xmax = 50, color = 'black') # x軸に沿った直線をプロット
+plt.title('Residual Plot')                                # 図のタイトル
+plt.xlabel('Predicted Values')                            # x軸のラベル
+plt.ylabel('Residuals')                                   # y軸のラベル
+plt.grid()                                                # グリッド線を表示
+plt.show()                                               # 図の表示
+
+#平均二乗誤差：残差平方和をデータ数で正規化した値(誤差が小さいほどモデルの性能は良い)
+print( "RMSE(test)Root Mean Square : " + str(np.sqrt(mean_squared_error(y_test, predicted_Y_test))) + "    MAE(test)Mean Absolute Error: "+ str(mean_absolute_error(y_test, predicted_Y_test)))
+
+#決定係数
+print("score = ", LR.score(test_feature,y_test))
+```
+
 
 ## スケール変換（データ前処理）
 スケール変換は、扱う数値データを何らかの規則で変換するものである。機械学習で桁数の異なるデータをまとめて扱うときには、スケール変換がほぼ必須となる。  

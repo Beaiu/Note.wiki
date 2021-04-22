@@ -1,4 +1,5 @@
-# Pandas
+# Basic Data Exploration
+## Pandas
 ### General functions
 https://pandas.pydata.org/docs/reference/api/pandas.get_dummies.html
 * **`pandas.get_dummies`**
@@ -9,9 +10,43 @@ https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.loc.
 * **`pandas.DataFrame.dropna(axis=0, how='any', thresh=None, subset=None, inplace=False)`**
   * remove missing values
 
-# Sklearn
+***
+
+# Machine Learning Model
+## Sklearn
+scikit-learn is easily the most popular library for modeling the types of data typically stored in DataFrames.
+
 user_guide
 https://scikit-learn.org/stable/user_guide.html
 
 API
 https://scikit-learn.org/stable/modules/classes.html
+
+* split data into training and validation data, for both features and targets
+```python
+  from sklearn.model_selection import train_test_split
+  train_X, val_X, train_y, val_y = train_test_split(X, y, random_state = 0)
+```
+
+***
+
+# Model Validation
+## Sklearn
+* MAE (Mean Absolute Error)
+  * mean_absolute_error(y, predicted_values)
+```python
+  # compare MAE with differing values of max_leaf_nodes
+  from sklearn.metrics import mean_absolute_error
+  from sklearn.tree import DecisionTreeRegressor
+
+  def get_mae(max_leaf_nodes, train_X, val_X, train_y, val_y):
+    model = DecisionTreeRegressor(max_leaf_nodes = max_leaf_nodes, random_state=0)
+    model.fit(train_X, train_y)
+    preds_val = model.predict(val_X)
+    mae = mean_absolute_error(val_y,preds_val)
+    return(mae)
+  ……
+  for max_leaf_nodes in [5, 50, 500, 5000]:
+    my_mae = get_mae(max_leaf_nodes, train_X, val_X, train_y, val_y)
+    print("Max leaf nodes: %d  \t\t Mean Absolute Error: %d" %(max_leaf_nodes, my_mae))
+```

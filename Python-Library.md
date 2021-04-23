@@ -28,6 +28,10 @@ https://scikit-learn.org/stable/modules/classes.html
   train_X, val_X, train_y, val_y = train_test_split(X, y, random_state = 0)
 ```
 
+* Model
+  * DecisionTreeRegressor(max_leaf_nodes = max_leaf_nodes, random_state=0)
+  * RandomForestRegressor(random_state=1)
+
 ***
 
 # Model Validation
@@ -50,3 +54,7 @@ https://scikit-learn.org/stable/modules/classes.html
     my_mae = get_mae(max_leaf_nodes, train_X, val_X, train_y, val_y)
     print("Max leaf nodes: %d  \t\t Mean Absolute Error: %d" %(max_leaf_nodes, my_mae))
 ```
+
+***
+# AutoML (Automated machine learning)
+Paid service. Automate the machine learning process.

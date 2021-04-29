@@ -58,3 +58,17 @@ https://scikit-learn.org/stable/modules/classes.html
 ***
 # AutoML (Automated machine learning)
 Paid service. Automate the machine learning process.
+
+# Visualization
+### matplotlib
+https://matplotlib.org/stable/index.html
+* pyplot: matplotlibパッケージ内のモジュールを指す。欲しいプロットを作るために暗黙的かつ自動的に図形や軸を作成するインターフェース。基本的にはこのモジュール越しにmatplotlibの機能を活用する。以下のようにインポートして置くのが一般的。`import matplotlib.pyplot as plt`
+  * plt.subplots (https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html)
+
+### seaborn
+https://seaborn.pydata.org/
+* seaborn.distplot:ヒストグラムを描く(kde は kernel density estimation(カーネル密度推定)で、表示したかったらTrue, 表示したくないならFalseを指定します。binsはx軸の刻み目の指定です。)
+  * `sns.distplot(train['Age'], kde=False, bins=8, color='blue')`
+
+### plotly
+https://plotly.com/python/plotly-express/

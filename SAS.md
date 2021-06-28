@@ -9,19 +9,26 @@ SASプログラムはDATAステップやPROCステップやDATAステップとPR
 * フリー・フォーマット
 * （空白や特殊文字はSASステートメントのワードを区切ります。大文字でも小文字でもSASステートメントを指定できます。ほとんどの場合、引用符で囲まれたテキストは、大文字小文字を区別します。）
 
-### 処理の結果（その他のプロシジャ出力）
-* 対話レポート・ウィンドウ（データを直接変更するために使用するウィンドウ）
-```sas
-proc report data=sasuser.admit; 
-    columns id name sex age actlevel; 
-run;
-```
-* Tabulateプロシジャ
-```sas
-proc tabulate data=sasuser.admit; 
-    class sex; var height weight; table sex*(height weight),mean; 
-run;
-```
+***
+
+### 処理の結果
+* 形式をリストか、HTMLかに指定することができる（Proferenceで設定）
+* その他のプロシジャ出力
+  * 対話レポート・ウィンドウ（データを直接変更するために使用するウィンドウ）
+  ```sas
+  proc report data=sasuser.admit; 
+      columns id name sex age actlevel; 
+  run;
+  ```
+  * Tabulateプロシジャ
+  ```sas
+  proc tabulate data=sasuser.admit; 
+      class sex; var height weight; table sex*(height weight),mean; 
+  run;
+  ```
+
+***
+
 ### ライブラリ
 SASファイルをさん参照する前に、ファイルが保存されるライブラリに名前を割り当てなければなりません。
 * **タイプ**
@@ -37,12 +44,39 @@ SASファイルをさん参照する前に、ファイルが保存されるラ�
       * インターフェイス・ライブラリ・エンジン：BMDP, OSIRIS, SPSS
       * SAS/ACCESSエンジン：お使いのサイトにSAS/ACCESSソフトウェアがライセンスされていれば、LIBNAMEステートメントを使用してDBMSファイルに保存されているデータにアクセスすることができます。 
     * 有効時間：現在のSASセッションの間のみ（SASエクスプローラから新規ライブラリ・ウィンドウを使用して作成されるライブラリは、「起動時に有効」を選択すると起動時に自動的に割り当てることができる）
-  ```sas
-  libname recipe 'c:\Users\...';
-  data recipe.yakisoba1;
-      set recipe.yakisoba0;
-  run;
-  ```
+      ```sas
+      libname recipe 'c:\Users\...';
+      data recipe.yakisoba1;
+          set recipe.yakisoba0;
+      run;
+      ```
+* **ライブラリコンテンツの表示**
+  * **PROC CONTENTSの利用**
+    * ***PROC CONTENTS DATA=SAS-file-specification NODS;RUN;***
+      * **NODS**は_ALL_を指定する場合に各ファイルについての詳細情報の印字を省略します（_ALL_を指定する場合のみNODSを指定できます）
+      ```sas
+      proc contents data=clinic._all_ nods;
+      run;
+      ```
+  * **PROC DATASETSの利用**
+    * SASファイルのコピー、削除、修正などの多くの管理タスクを実行することができる。
+    * ***PROC DATASETS<options>; CONTENTS<options>; QUIT;***
+      ```sas
+      proc datasets;
+        contents data=clinic._all_ nods;
+      quit;
+      ```
+  * **VARNUMオプションの指定**
+    * PROC CONTENTSとPROC DATASETSに利用でき、変数一覧表示をアルファベット順の代わりに、データセットの論理的な場所の順（作成順）に変数名を列記する
+    ```sas
+    proc contens data=sasuser.admit varnum; run;
+    
+    proc datasets;
+      contents data=sasuser.admit varnum;
+    quit;
+    ```
+
+***
 
 ### SASデータセット
 * **データセットの部分**
@@ -52,6 +86,42 @@ SASファイルをさん参照する前に、ファイルが保存されるラ�
     * オブザベーション（行）
   * **インデックス**
 * **名前（変数名・データセット名など）のルール**：1から32文字の長さで、アルファベット（A-Zの大文字または小文字）かアンダースコアで開始しなければならず、数字、またはアルファベット、またはアンダースコアの任意の組合わせを続けることができます。
+
+***
+### システム・オプション
+* **OPTION**ステートメントでそれ以降の設定を変更できる。SASセッションを終えるまで有効。
+* ***DATE|NODATE, NUMBER|NONUMBER***オプション
+  * ページ番号と日付の出力（デフォルトで表示される）
+  ```sas
+  ods listing;
+  options nonumber nodate;
+  proc print data=sasuser.diabetes;
+    var id sex age height weight;
+    where age>=30;
+  run;
+  ods listing close;
+  ```
+* ***PAGENO***オプション
+  * ページ番号を印字する場合、リストレポートの開始ページ番号を指定することができる
+  * 指定しない場合、出力はSASセッションを通して1ページから連続的に数字が付けられる
+  ```sas
+  ods listing;
+  options number pageno=3;
+  proc print data=hrd.funddrive;
+  run;
+  ods listing close;
+  ```
+* ***PAGESIZE***オプション(PS=)
+  * 各ページに何行含めるかを指定する
+* ***LINESIZE***オプション(LS=)
+  * 印字ライン幅を指定する。ラインサイズに入らないオブザベーションは次の行に続けられる。
+* ***YEARCUTOFF***オプション
+  * 2桁の年の扱い：2000年問題。どの100年の期間が使用されるのかを指定する（デフォルト=1920）。
+  * SASは1582年~20000年までの日付を正確に表す。
+  ```sas
+  options yearcutoff=1925;
+  ```
+***
 
 ### プログラミング・ワークスペース利用のTips
 * **メニューバーの表示**：表示されていないメニューバーを表示するには、コマンドボックス（またはツールボックス）かコマンド行にpmenusと入力する。

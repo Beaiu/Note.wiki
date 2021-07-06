@@ -181,23 +181,97 @@ proc print data=patients.therapy noobs;
 run;
 ```
 * **並べ替え**：***PROC SORT DATA=(SAS-data-set) <OUT=(SAS-data-set>;BY <DESCENDING> BY-variable(s);RUN;***
+  ```sas
+  proc sort data=clinic.admit out=work.wgtadmit;
+    /*weightの昇順で、その中をageの昇順でオブザベーションを表示している*/
+    by weight age;  
+  run;
+  proc print data=work.wgtadmit;
+    var age height weight fee;
+    where age>30;
+    sum fee;
+    by actlevel;
+  run;
+  ```
+* **列合計の生成**：***SUM*** variables(s);（レポートの最後に表示される）
   * **BYステートメント**:***BY <DESCENDING> BY-variable-1 <...<DESCENDING> BY-variable-n>> <NOTSORTED>;
     * BYステートメントに2つ以上の変数がある場合、DESCENDINGはすぐ後の変数にだけ適用される
     * BY変数の同じ値を持っているオブザベーションが連続していないならば、プロシジャは各連続しているセットを別々のBYグループとして扱う
-* **列合計の生成**：***SUM*** variables(s);
-  * レポートの最後に表示される
-```sas
-proc sort data=clinic.admit out=work.wgtadmit;
-  *weightの昇順で、その中をageの昇順でオブザベーションを表示している
-  by weight age;  
-run;
-proc print data=work.wgtadmit;
-  var age height weight fee;
-  where age>30;
-  sum fee;
-  by actlevel;
-run;
-```
+    * **BYグループとID変数でのカスタム・レイアウトの作成**：ID、BY、SUMを同時に使用する
+  * **別ページでの小計の要求**：***PAGEBY*** BY-variable;（指定される変数は、PROC PRINTステップのBYステートメントにも指定されていなければなりません）
+    ```sas
+    proc sort data=clinic.admit out=work.activity;
+      by actlevel;
+    run;
+    proc print data=work.activity;
+      var age height weight fee;
+      sum fee;
+      by actlevel;
+      id actlevel;
+      pageby actlevel;
+    run;
+    ```
+* **ダブルスペース・リスト出力**：***DOUBLE***オプション（HTML出力には適用されません）
+  ```sas
+  proc print data=clinic.stress double;
+    var resthr maxhr rechr;
+    where tolerance='I';
+  run;
+  ```
+* **タイトルとフットノートの指定**：***TITLE/FOOTNOTE***<n> 'text';
+  * 使用すると、プロシジャ出力に最大10個のタイトル・フットノートを関連付けることができる
+  * どこにでも記述できる。デフォルトのタイトルは「SASシステム」、フットノートは指定されるまで印字されない
+  * TITLESおよびFOOTNOTESウィンドウの利用：TITLESコマンド・FOOTNOTESコマンドを発行して指定する。（現SASセッションの間のみ効果を持続する）
+  * 編集と取り消し：再定義すると、すべてのより大きい番号のタイトルやフットノートをそれぞれ取り消す（すべて取り消すには「***title1;***」「***footnote;***」を指定する）
+  ```sas
+  title1 'Heart Rates for Patients with';
+  title3 'Increased Stress Tolerance Levels';
+  footnote1 'Data from Treadmill Tests';
+  proc print data=clinic.stress;
+    var resthr maxhr rechr;
+    where tolerance='I';
+  run;
+  ```
+* **説明的なラベルの割り当て（一時的に）**：***LABEL*** _variable1='label1' variable2='label2' ...;_（PROCステップにだけ適用される）
+  ```sas
+  proc print data=clinic.therapy label;
+    label walkjogrun='Walk/Jog/Run' height='Height in Inches';
+  run;
+  ```
+* **データ値のフォーマット化（一時的に）**：***FORMAT*** _variable(s) format-name;_（PROCステップにだけ適用される）
+  ```sas
+  proc print data=clinic.admit;
+    format fee dollar4.;
+    format net comma5.0 gross comma8.2;
+    format net gross dollar9.2;
+  run;
+  ```
+* **永久的に割り当てられるラベルと出力形式**：DATAステップで割り当てる
+  ```sas
+  data sasuser.paris;
+    set sasuser.laguardia;
+    where dest="PAR" and (boarded=155 or boarded=146);
+    label data='Departure Date';
+    format date date9.;
+  run;
+  ```
+* **ラベルのテキスト文字の区切り位置の制御**：***SPLIT***オプション
+  ```sas
+  proc print data=reps split='*';
+    var salesrep type unitsold net commisiion;
+    label salesrep='Sales*Representative';
+  run;
+  ```
+* **独自の出力形式の作成**
+  ```sas
+  proc format;
+    value $repfmt 'TFB'='Bynum' 'MDC'='Crowley' 'WKK'='King';
+  run;
+  proc print data=vcrsales;
+    var salesrep type unitsold;
+    format salesrep $repfmt.;
+  run;
+  ```
 ***
 
 ### プログラミング・ワークスペース利用のTips

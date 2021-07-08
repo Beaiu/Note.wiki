@@ -283,6 +283,15 @@ run;
     ```
   * 生データファイルの内容や構造をよく知らないならば、***PROC FLIST***を使用して表示できる
 * **カラム入力**：***INPUT*** _variable <$> startcol-endcol...;_
+  * ＄は文字としての変数タイプを指定する（変数が数値ならば、ここに何も指定しない）
+  * DATAステップは無効なデータの結果であっても失敗せず、実行を継続する（ログのNOTEで確認できる）
+  ```sas
+  filename exer 'c:\users\exer.dat';
+  data exercise;
+    infile exer;
+    input ID $ 1-4 Age 6-7 ActLevel $ 9-12 Sex $ 14;
+  run;
+  ```
 ***
 
 ### プログラミング・ワークスペース利用のTips

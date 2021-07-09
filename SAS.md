@@ -292,6 +292,43 @@ run;
     input ID $ 1-4 Age 6-7 ActLevel $ 9-12 Sex $ 14;
   run;
   ```
+* **変数の作成と編集&データのサブセット化**
+  * 演算子
+    * 負の接頭辞(-)：優先順位I（例：-x）
+    * 指数(\**)：優先順位I（例：x\**y）
+  * 数値演算で使用された値が欠損の場合、式の結果は欠損です。
+  * **サブセットIFステートメント**：式がfalseならば、そのレコードやオブザベーションに対する後続の処理は行われず、制御がDATAステップの最初に戻る。
+  ```sas
+  data sasuser.stress;
+    infile tests;
+    input ID 1-4 Name $ 6-25 RestHR 27-29 MaxHR 31-33
+      RecHR 35-37 TimeMin 39-40 TimeSec 42-43
+      Tolerance $ 45;
+    TotalTime=(timemin*60)+timesec;
+    IF tolerance='D';
+    TestData='01jan2000'd;  /*TestDateに日付値を割り当てる*/
+  run;
+  ```
+* **ストリーム内データの読込**：***DATALINES;***ステートメント
+  * DATAステップの最後のステートメントとして使用、直後にデータ行を記述する
+  * 入力データの最後を示すために、NULLステートメント（単一のセミコロン）を使用する
+  * DATAステップに1つだけDATALINESステートメントを使用できる。複数のデータのセットを入力するには、別のDATAステップを使用してください
+  * DATAステップの最後でデータ行のすぐ前のステートメントとして、LINES;やCARDS;も使用できる。LINESもCARDSもDATALINESステートメントの別名
+  * データがセミコロンを含むならば、DATALINES4ステートメントと4つのセミコロン(;;;;)からなるNULLステートメントを使用する
+  * 最後にRUNステートメントが必要ない
+  ```sas
+  data sasuser.stress;
+    input ID 1-4 Name $ 6-25 RestHR 27-29 MaxHR 31-33
+      RecHR 35-37 TimeMin 39-40 TimeSec 42-43
+      Tolerance $ 45;
+    if tolerance='D';
+    TotalTime=(timemin*60)+timesec;
+    datalines;
+  2458 Murray, W 72 185 128 12 38 D
+  2590 Wilcox, E 78 189 138 14 57 I
+  ;
+* **生データファイルの作成**
+
 ***
 
 ### プログラミング・ワークスペース利用のTips

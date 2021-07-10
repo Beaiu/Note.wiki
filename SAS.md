@@ -343,9 +343,39 @@ run;
   run;
   ```
 * **Microsoft Excelデータの読み込み**
-  * ***SAS/ACESS LIBNAME***
+  * **SAS/ACESS LIBNAME**：***LIBNAME*** _libref ‘location-of-Excel-workbook’ <options>;_
     * 物理位置を指し示すことによってExcelワークブックにSAS名を関連付ける。ExcelはSASの新しいライブラリになり、ワークブック内のワークシートがそのライブラリの個々のSASデータセットになる。
     * SAS/ACCESS Interface to PC Filesのラインセンスが必要
+    * 名前定義：Excel内で定義し、名前を割り当てたワークシート内のセルの範囲
+    * ライブラリ参照名の解放：SASがExcelワークブックに割り当てたライブラリ参照名を持つ場合、ワークブックはExcelで開くことができない
+    * **<options>**
+      * ***DBMAX_TEXT=n***：nは256から32767の間の整数（デフォルト1024）
+      * ***GETNAMES=YES|NO***：（デフォルトYES）
+      * ***MIXED=YES|NO***：文字と数値の両方をインポートし、すべてのデータを文字に変換するかどうかの指定（デフォルトNO。NOは文字のタイプが割り当てられている場合に、数値データが欠損値になることを指定する。数値データが割り当てられている場合に、文字データは欠損値になる）
+      * ***SCANTEXT=YES|NO***：データ列全体を読み込み、見つかった最大の長さの文字をSAS列の幅として使用するかどうかの指定（デフォルトYES。NOは調べず、255をデフォルトとする）
+      * ***SCANTIME=YES|NO***：日時列の全ての行の値を調べ、時間値だけが存在する場合に、TIME.出力形式を自動的に決定するかどうかの指定（デフォルトNO）
+      * ***USEDATE=YES|NO***：日時値に対してDATE9.出力形式を使用するかどうかの指定（デフォルトYES。NOはDATETIME.出力形式）
+    ```sas
+    libname results ‘c:\users\exercise.xlsx’;
+    proc contents data=results._all_; /*読込の確認*/
+    run;
+    data work.stress;
+      set results.’ActLevel$’n;  /*’ActLevel$’nはSAS名前リテラルです*/
+    run;
+    proc print data=stress; /*読込の確認*/
+    run;
+    libname results clear;  /*ライブラリ参照名の解放*/
+    ```
+  * **Excelワークシートの作成**
+    ```sas
+    libname clinic ‘c:\users\newExcel.xlsx’ mixed=yes;
+    data clinic.high_stress;
+      set work.high_stress;
+    run;
+    ```
+  * **インポート・エクスポートウィザード**
+    * [File] > [データのインポート・エクスポート]
+    * さまざまなタイプの外部ファイルからSASデータセットを作成することができる
 ***
 
 ### プログラミング・ワークスペース利用のTips

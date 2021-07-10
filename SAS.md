@@ -284,6 +284,8 @@ run;
   * 生データファイルの内容や構造をよく知らないならば、***PROC FLIST***を使用して表示できる
 * **カラム入力**：***INPUT*** _variable <$> startcol-endcol...;_
   * ＄は文字としての変数タイプを指定する（変数が数値ならば、ここに何も指定しない）
+  * データは標準文字値か標準数値でなければなりません（他の入力はフォーマット入力などを利用）
+  * データは固定長フィールドでなければなりません（固定長フィールドでない場合、リスト入力を利用）
   * DATAステップは無効なデータの結果であっても失敗せず、実行を継続する（ログのNOTEで確認できる）
   ```sas
   filename exer 'c:\users\exer.dat';
@@ -327,8 +329,23 @@ run;
   2458 Murray, W 72 185 128 12 38 D
   2590 Wilcox, E 78 189 138 14 57 I
   ;
+  ```
 * **生データファイルの作成**
-
+  * _NULL_キーワードの利用
+  * **生データファイルの指定**：***FILE*** _file-specification <options> <operating-environment-options>;_
+  * **データの記述**：***PUT*** _variable startcol-endcol…;_
+  ```sas
+  data _null_;
+    set sasuser.stress;
+    file ‘c:\clinic\patients\stress.dat’;  /*ここにファイル参照名としてPRINTと指定すると、SASはプロシジャアウトプットファイルに行を書き出す*/
+    put ID 1-4 Name $ 6-25 RestHR 27-29 MaxHR 31-33
+      RecHR 35-37 TimeMin 39-40 TimeSec 42-43;
+  run;
+  ```
+* **Microsoft Excelデータの読み込み**
+  * ***SAS/ACESS LIBNAME***
+    * 物理位置を指し示すことによってExcelワークブックにSAS名を関連付ける。ExcelはSASの新しいライブラリになり、ワークブック内のワークシートがそのライブラリの個々のSASデータセットになる。
+    * SAS/ACCESS Interface to PC Filesのラインセンスが必要
 ***
 
 ### プログラミング・ワークスペース利用のTips

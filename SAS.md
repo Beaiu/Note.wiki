@@ -1,50 +1,5 @@
 ### 基本レポートの作成
-* **変数の選択**：***VAR*** variables(s);（1つまたはそれ以上の空白で区切られた変数名）
-* **OBS列の削除**：***NOOBS***オプション
-* **オブザベーションの識別**：***ID*** variables(s);（レポートの各行の最初に、オブザベーション番号の代わりに印字する1つ以上の変数を指定する）
-  * オブザベーションが1行で印字するには長すぎる場合に特に便利。
-* **オブザベーションの選択**：***WHERE*** where-expression;（複数のWHEREステートメントが発行されると、最後のステートメントのみが処理される）
-  * **比較演算子**：=/eq, ^=/ne, >/gt, </lt, >=/ge, <=/le
-  * **CONTANTS演算子**：CONTAINS/?（指定した部分文字列を含むオブザベーションを選択する）
-```sas
-libname patients 'c:\records\patients';
-proc print data=patients.therapy noobs;
-  var age height weight fee; 
-  id idnum lastname;
-  where (firstname ? 'Jon' and ID>'1050') or fee in (124.80,178.20);
-run;
-```
-* **並べ替え**：***PROC SORT DATA=(SAS-data-set) <OUT=(SAS-data-set>;BY <DESCENDING> BY-variable(s);RUN;***
-  ```sas
-  proc sort data=clinic.admit out=work.wgtadmit;
-    /*weightの昇順で、その中をageの昇順でオブザベーションを表示している*/
-    by weight age;  
-  run;
-  proc print data=work.wgtadmit;
-    var age height weight fee;
-    where age>30;
-    sum fee;
-    by actlevel;
-  run;
-  ```
-* **列合計の生成**：***SUM*** variables(s);（レポートの最後に表示される）
-  * **BYステートメント**:***BY <DESCENDING> BY-variable-1 <...<DESCENDING> BY-variable-n>> <NOTSORTED>;
-    * BYステートメントに2つ以上の変数がある場合、DESCENDINGはすぐ後の変数にだけ適用される
-    * BY変数の同じ値を持っているオブザベーションが連続していないならば、プロシジャは各連続しているセットを別々のBYグループとして扱う
-    * **BYグループとID変数でのカスタム・レイアウトの作成**：ID、BY、SUMを同時に使用する
-  * **別ページでの小計の要求**：***PAGEBY*** BY-variable;（指定される変数は、PROC PRINTステップのBYステートメントにも指定されていなければなりません）
-    ```sas
-    proc sort data=clinic.admit out=work.activity;
-      by actlevel;
-    run;
-    proc print data=work.activity;
-      var age height weight fee;
-      sum fee;
-      by actlevel;
-      id actlevel;
-      pageby actlevel;
-    run;
-    ```
+
 * **ダブルスペース・リスト出力**：***DOUBLE***オプション（HTML出力には適用されません）
   ```sas
   proc print data=clinic.stress double;
